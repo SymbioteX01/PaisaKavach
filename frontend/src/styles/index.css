@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+}
+
+/* Sticker-book reusable utility classes inside @layer components so Tailwind bg-* overrides work */
+@layer components {
+  .sticker-surface {
+    background: var(--color-surface);
+    border: var(--border-sticker);
+    box-shadow: var(--shadow-sticker);
+    border-radius: var(--radius-card);
+  }
+
+  .sticker-row {
+    background: var(--color-surface);
+    border: var(--border-sticker);
+    box-shadow: var(--shadow-sticker-sm);
+    border-radius: 20px;
+  }
+
+  .sticker-tile {
+    border: var(--border-sticker);
+    box-shadow: var(--shadow-sticker-offset);
+    border-radius: var(--radius-tile);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  .sticker-tile:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 7px 0 var(--color-ink);
+  }
+
+  .sticker-tile:active {
+    transform: translate(2px, 3px);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  .sticker-btn {
+    border: var(--border-sticker);
+    box-shadow: var(--shadow-sticker);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-weight: 800;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .sticker-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--color-ink);
+  }
+
+  .sticker-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--color-ink);
+  }
+
+  .sticker-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .sticker-hero {
+    border: var(--border-sticker);
+    border-radius: var(--radius-hero);
+    box-shadow: var(--shadow-sticker-lg);
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+/* Subtle dot pattern inside background canvas */
+.canvas-dots {
+  background-image: radial-gradient(rgba(23, 36, 92, 0.08) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+/* Keep React Flow controls cohesive with sticker aesthetic */
+.react-flow__controls {
+  border: 2px solid var(--color-ink) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 3px 0 var(--color-ink) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--color-surface) !important;
+  border-bottom: 2px solid var(--color-ink) !important;
+  color: var(--color-ink) !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* Animated dashed flow edge */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.edge-dash-animate {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-dash-animate {
+    animation: none;
+  }
+  .sticker-tile,
+  .sticker-btn {
+    transition: none;
+  }
+}
