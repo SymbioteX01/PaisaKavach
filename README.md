@@ -7,6 +7,7 @@
 *Explainable fraud-warning checks, exact-paise money-flow tracing, proportionate hold review, and tamper-evident case records — built for India (₹) and understandable even to a 12-year-old.*
 
 [![CI](https://github.com/SymbioteX01/PaisaKavach/actions/workflows/ci.yml/badge.svg)](https://github.com/SymbioteX01/PaisaKavach/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-17245C?logo=vercel&logoColor=white)](https://paisakavach-jade.vercel.app)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-2F6BFF?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-16B978?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18-2F6BFF?logo=react&logoColor=white)](https://react.dev/)
@@ -14,7 +15,7 @@
 [![Tests](https://img.shields.io/badge/pytest-33%20passed-16B978)](backend/tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FFC531.svg)](LICENSE)
 
-[**Quickstart**](#-quickstart) • [**Screenshots**](#-product-tour) • [**Architecture**](#-architecture) • [**API Docs**](docs/api-reference.md) • [**3-Min Demo Script**](docs/demo-script.md) • [**Limitations**](docs/limitations.md)
+[**Live App**](https://paisakavach-jade.vercel.app) • [**Quickstart**](#-quickstart) • [**Screenshots**](#-product-tour) • [**Architecture**](#-architecture) • [**API Docs**](docs/api-reference.md) • [**3-Min Demo Script**](docs/demo-script.md) • [**Limitations**](docs/limitations.md)
 
 <br />
 
