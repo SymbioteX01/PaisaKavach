@@ -1,0 +1,45 @@
+/* PaisaKavach Centralized Design Tokens — Sticker-Book Fintech Identity */
+
+:root {
+  /* Core brand palette (exact starting colors from product spec) */
+  --color-bg: #F3F9FF;
+  --color-ink: #17245C;
+  --color-blue: #2F6BFF;
+  --color-yellow: #FFC531;
+  --color-coral: #FF6B5E;
+  --color-green: #16B978;
+  --color-surface: #FFFFFF;
+
+  /* Harmonious derived accents for hero states & contrast */
+  --color-chase-hero: #5E42F3;
+  --color-danger-deep: #DC2626;
+  --color-bg-soft: #E8F2FF;
+  --color-green-soft: #DCFCE7;
+  --color-yellow-soft: #FFF7D6;
+  --color-coral-soft: #FFE6E3;
+  --color-blue-soft: #E6EEFF;
+  --color-ink-muted: #465384;
+  --color-ink-subtle: #6472A0;
+
+  /* Sticker-book geometry */
+  --border-sticker: 3px solid var(--color-ink);
+  --border-thin: 2px solid var(--color-ink);
+  --shadow-sticker: 0 5px 0 var(--color-ink);
+  --shadow-sticker-lg: 0 7px 0 var(--color-ink);
+  --shadow-sticker-sm: 0 3px 0 var(--color-ink);
+  --shadow-sticker-offset: 4px 5px 0 var(--color-ink);
+
+  /* Radii */
+  --radius-card: 24px;
+  --radius-tile: 20px;
+  --radius-pill: 9999px;
+  --radius-hero: 34px;
+
+  /* Typography */
+  --font-display: 'Baloo 2', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --max-app-width: 1180px;
+}
