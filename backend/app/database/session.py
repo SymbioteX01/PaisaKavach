@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Generator
 from pathlib import Path
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -50,6 +50,13 @@ def init_db(target_engine: Engine | None = None) -> None:
 
 
 def get_db() -> Generator[Session, None, None]:
+    # Safety guard for serverless cold starts where /tmp SQLite may start empty.
+    if _settings.is_sqlite and not inspect(engine).has_table("cases"):
+        init_db()
+        from app.database.seed import seed_demo_data
+
+        with SessionLocal() as seed_session:
+            seed_demo_data(seed_session, force_reset=False)
     db = SessionLocal()
     try:
         yield db
