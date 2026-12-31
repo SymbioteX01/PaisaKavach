@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 _BASE_DIR = Path(__file__).resolve().parents[2]
+
+
+def _default_database_url() -> str:
+    # Vercel Functions have a read-only root filesystem; only /tmp is writable.
+    if os.getenv("VERCEL") == "1":
+        return "sqlite:////tmp/paisakavach.db"
+    return f"sqlite:///{(_BASE_DIR / 'backend' / 'paisakavach.db').as_posix()}"
 
 
 class Settings(BaseSettings):
@@ -22,7 +31,7 @@ class Settings(BaseSettings):
     app_port: int = 8000
     log_level: str = "INFO"
 
-    database_url: str = f"sqlite:///{(_BASE_DIR / 'backend' / 'paisakavach.db').as_posix()}"
+    database_url: str = _default_database_url()
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     enable_tamper_demo: bool = True
